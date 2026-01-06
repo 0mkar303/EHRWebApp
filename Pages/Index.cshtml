@@ -1,0 +1,32 @@
+﻿@page
+@model IndexModel
+
+<h1>EHR LINQ Dashboard</h1>
+
+<h2>Pending Lab Results</h2>
+<ul>
+    @foreach (var lab in Model.PendingLabs)
+    {
+        <li>@lab.PatientName - @lab.TestType (@lab.TestDate.ToShortDateString())</li>
+    }
+</ul>
+
+<hr />
+
+<h2>Patients Without Follow-up</h2>
+<ul>
+    @foreach (var p in Model.PatientsWithoutFollowUp)
+    {
+        <li>@p</li>
+    }
+</ul>
+
+<hr />
+
+<h2>Doctor Productivity</h2>
+<ul>
+@foreach (var d in Model.DoctorProductivity)
+{
+        <li>@d.DoctorName - @d.AppointmentCount appointments</li>
+}
+</ul>

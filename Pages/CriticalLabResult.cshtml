@@ -1,0 +1,31 @@
+﻿@page
+@model YourNamespace.Pages.CriticalLabResultsModel
+@{
+    ViewData["Title"] = "Critical Lab Results";
+}
+
+<h2>Critical Lab Results (Most Critical First)</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Priority</th>
+            <th>Patient Name</th>
+            <th>Test Type</th>
+            <th>Result</th>
+            <th>Rule Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var alert in Model.CriticalLabAlerts)
+        {
+            <tr>
+                <td>@alert.Priority</td>
+                <td>@alert.PatientName</td>
+                <td>@alert.TestType</td>
+                <td>@alert.ResultValue</td>
+                <td>@alert.RuleDescription</td>
+            </tr>
+        }
+    </tbody>
+</table>

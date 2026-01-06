@@ -1,0 +1,33 @@
+﻿@page
+@model EHRWebApp.Pages.DoctorAvailabilityModel
+
+<h1>Doctor Availability Conflicts</h1>
+
+@if (Model.Conflicts != null && Model.Conflicts.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Appointment Date</th>
+                <th>Appointment Time</th>
+                <th>Availability Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var conflict in Model.Conflicts)
+            {
+                <tr>
+                    <td>@conflict.DoctorName</td>
+                    <td>@conflict.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                    <td>@conflict.AppointmentTime.ToString(@"hh\:mm")</td>
+                    <td>@conflict.AvailabilityStatus</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No conflicts found.</p>
+}
